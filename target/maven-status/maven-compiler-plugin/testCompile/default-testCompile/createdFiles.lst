@@ -1,0 +1,3 @@
+com\automation\AppTest.class
+com\automation\steps\LoginSteps.class
+com\automation\pages\LoginPage.class

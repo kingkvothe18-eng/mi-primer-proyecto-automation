@@ -7,11 +7,11 @@ public class LoginPage {
 
     private WebDriver driver;
 
-    // Localizadores
-    private By campoUsuario = By.id("user-name");
-    private By campoPassword = By.id("password");
-    private By botonLogin    = By.id("login-button");
-    private By tituloPagina  = By.className("title");
+    private By campoUsuario   = By.id("user-name");
+    private By campoPassword  = By.id("password");
+    private By botonLogin     = By.id("login-button");
+    private By tituloPagina   = By.className("title");
+    private By mensajeError   = By.cssSelector("[data-test='error']");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
@@ -35,5 +35,9 @@ public class LoginPage {
 
     public String obtenerTitulo() {
         return driver.findElement(tituloPagina).getText();
+    }
+
+    public String obtenerMensajeError() {
+        return driver.findElement(mensajeError).getText();
     }
 }

@@ -38,8 +38,12 @@ public class LoginSteps {
 
     @Then("debe ver la página de productos")
     public void debeVerLaPaginaDeProductos() {
-        String titulo = loginPage.obtenerTitulo();
-        Assert.assertEquals("Products", titulo);
+        Assert.assertEquals("Products", loginPage.obtenerTitulo());
+    }
+
+    @Then("debe ver el mensaje de error {string}")
+    public void debeVerMensajeDeError(String mensajeEsperado) {
+        Assert.assertEquals(mensajeEsperado, loginPage.obtenerMensajeError());
     }
 
     @After
